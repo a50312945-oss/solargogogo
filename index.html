@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#1a1a2e">
-    <title>光電現勘系統</title>
+    <title>光電可行性評估報告</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
@@ -84,7 +84,7 @@
         #pdf .sec{background:#1a1a2e;color:#fff;padding:5px 8px;font-weight:600;margin:10px 0 6px}
         #pdf .yes{color:#00aa55;font-weight:600}
         #pdf .no{color:#ff4444}
-        #pdf img{width:45px;height:45px;object-fit:cover;border-radius:3px;margin:1px}
+        #pdf img{width:80px;height:80px;object-fit:cover;border-radius:3px;margin:2px}
         #pdf .sig{margin-top:20px;padding-top:10px;border-top:1px solid #ddd}
         #pdf .sig-line{display:inline-block;width:150px;border-bottom:1px solid #333;margin-left:8px}
         .loading{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:300;flex-direction:column;align-items:center;justify-content:center}
@@ -101,7 +101,7 @@
 </head>
 <body>
 <header class="header">
-    <h1>☀️ 光電現勘</h1>
+    <h1>☀️ 光電可行性評估</h1>
     <div class="header-btns">
         <button class="icon-btn" onclick="save()">💾</button>
         <button class="icon-btn" onclick="clear()">🗑️</button>
@@ -109,26 +109,27 @@
 </header>
 <nav class="tabs">
     <button class="tab active" data-t="t1">1.案場</button>
-    <button class="tab" data-t="t2">2.障礙物</button>
-    <button class="tab" data-t="t3">3.遮陰</button>
-    <button class="tab" data-t="t4">4.結構</button>
-    <button class="tab" data-t="t5">5.電氣</button>
-    <button class="tab" data-t="t6">6.設備</button>
-    <button class="tab" data-t="t7">7.施工</button>
-    <button class="tab" data-t="t8">8.其他</button>
+    <button class="tab" data-t="t2">2.施作範圍</button>
+    <button class="tab" data-t="t3">3.障礙物</button>
+    <button class="tab" data-t="t4">4.遮陰</button>
+    <button class="tab" data-t="t5">5.結構</button>
+    <button class="tab" data-t="t6">6.電氣</button>
+    <button class="tab" data-t="t7">7.設備</button>
+    <button class="tab" data-t="t8">8.施工</button>
+    <button class="tab" data-t="t9">9.其他</button>
 </nav>
 <main class="content">
 <!-- T1 案場 -->
 <div class="tab-pane active" id="t1">
 <div class="card"><div class="card-title">📍 基本資訊</div><div class="card-body">
 <div class="row"><div class="field"><label>案場名稱 *</label><input type="text" id="f-name"></div><div class="field"><label>現勘日期</label><input type="date" id="f-date"></div></div>
+<div class="row full"><div class="field"><label>現勘人員</label><input type="text" id="f-inspector" placeholder="請輸入現勘人員姓名"></div></div>
 <div class="row full"><div class="field"><label>地址/地號</label><input type="text" id="f-addr"></div></div>
 <div class="row full"><div class="field"><label>GPS</label><button class="gps-btn" onclick="gps()">📍 取得位置</button><div class="gps-out" id="f-gps"></div></div></div>
 </div></div>
 <div class="card"><div class="card-title">🏗️ 案場型式</div><div class="card-body">
 <div class="row full"><div class="field"><label>類型</label><div class="radio-grp"><label class="radio-item"><input type="radio" name="type" value="屋頂型"><span>屋頂型</span></label><label class="radio-item"><input type="radio" name="type" value="地面型"><span>地面型</span></label></div></div></div>
 <div class="check-item" data-k="roof"><div class="check-main"><div class="check-content"><div class="name">屋頂型式</div><div class="opts"><label><input type="checkbox" name="roofT" value="RC屋頂">RC</label><label><input type="checkbox" name="roofT" value="浪板屋頂">浪板</label><label><input type="checkbox" name="roofT" value="混合型">混合</label></div></div><label class="photo-btn" data-k="roof">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'roof')"></label></div><div class="photos" id="p-roof"></div></div>
-<div class="check-item" data-k="parapet"><div class="check-main"><div class="check-content"><div class="name">女兒牆</div><div class="opts"><label><input type="radio" name="parapet" value="否">否</label><label><input type="radio" name="parapet" value="是">是</label><input type="text" id="f-parH" placeholder="高(m)"></div></div><label class="photo-btn" data-k="parapet">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'parapet')"></label></div><div class="photos" id="p-parapet"></div></div>
 </div></div>
 <div class="card"><div class="card-title">🌾 地面型</div><div class="card-body">
 <div class="check-item" data-k="ground"><div class="check-main"><div class="check-content"><div class="name">類別</div><div class="opts"><label><input type="checkbox" name="groundT" value="一般地面型">一般</label><label><input type="checkbox" name="groundT" value="風雨球場">球場</label><label><input type="checkbox" name="groundT" value="停車場">停車場</label></div></div><label class="photo-btn" data-k="ground">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'ground')"></label></div><div class="photos" id="p-ground"></div></div>
@@ -139,8 +140,17 @@
 <div class="chk-row"><span class="lbl">生態監測</span><div class="opts"><label><input type="radio" name="eco" value="是">是</label><label><input type="radio" name="eco" value="否">否</label></div></div>
 </div></div>
 </div>
-<!-- T2 障礙物 -->
+<!-- T2 施作範圍 -->
 <div class="tab-pane" id="t2">
+<div class="card"><div class="card-title">📐 施作範圍</div><div class="card-body">
+<div class="row"><div class="field"><label>長度 (m)</label><input type="number" id="f-areaLength" placeholder="請輸入長度" step="0.1"></div><div class="field"><label>寬度 (m)</label><input type="number" id="f-areaWidth" placeholder="請輸入寬度" step="0.1"></div></div>
+<div class="row"><div class="field"><label>高度 (m)</label><input type="number" id="f-areaHeight" placeholder="請輸入高度" step="0.1"></div><div class="field"><label>面積 (m²)</label><input type="number" id="f-areaSize" placeholder="請輸入面積" step="0.1"></div></div>
+<div class="row full"><div class="field"><label>其他尺寸說明</label><textarea id="f-areaNotes" placeholder="其他尺寸或特殊說明..." style="min-height:60px"></textarea></div></div>
+<div class="check-item"><div class="check-main"><div class="check-content"><div class="name">施作範圍照片</div></div><label class="photo-btn" data-k="workArea">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'workArea')"></label></div><div class="photos" id="p-workArea"></div></div>
+</div></div>
+</div>
+<!-- T3 障礙物 -->
+<div class="tab-pane" id="t3">
 <div class="card"><div class="card-title">🚧 障礙物</div><div class="card-body">
 <div class="check-item"><div class="check-main"><input type="checkbox" name="obs" value="水塔"><div class="check-content"><div class="name">水塔</div><div class="opts"><span style="color:var(--dim)">可移動:</span><label><input type="radio" name="obsWM" value="是">是</label><label><input type="radio" name="obsWM" value="否">否</label></div></div><label class="photo-btn" data-k="obsW">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'obsW')"></label></div><div class="photos" id="p-obsW"></div></div>
 <div class="check-item"><div class="check-main"><input type="checkbox" name="obs" value="冷氣"><div class="check-content"><div class="name">冷氣</div><div class="opts"><span style="color:var(--dim)">可移動:</span><label><input type="radio" name="obsAM" value="是">是</label><label><input type="radio" name="obsAM" value="否">否</label></div></div><label class="photo-btn" data-k="obsA">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'obsA')"></label></div><div class="photos" id="p-obsA"></div></div>
@@ -149,24 +159,25 @@
 <div class="check-item"><div class="check-main"><input type="checkbox" name="obs" value="其他"><div class="check-content"><div class="name">其他</div><div class="opts"><input type="text" id="f-obsOther" placeholder="說明" style="width:120px"></div></div><label class="photo-btn" data-k="obsO">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'obsO')"></label></div><div class="photos" id="p-obsO"></div></div>
 </div></div>
 </div>
-<!-- T3 遮陰 -->
-<div class="tab-pane" id="t3">
+<!-- T4 遮陰 -->
+<div class="tab-pane" id="t4">
 <div class="card"><div class="card-title">🌳 遮陰</div><div class="card-body">
-<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="屋凸"><div class="check-content"><div class="name">屋凸</div></div><label class="photo-btn" data-k="shR">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shR')"></label></div><div class="photos" id="p-shR"></div></div>
-<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="水塔"><div class="check-content"><div class="name">水塔</div></div><label class="photo-btn" data-k="shW">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shW')"></label></div><div class="photos" id="p-shW"></div></div>
-<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="電塔"><div class="check-content"><div class="name">電塔</div></div><label class="photo-btn" data-k="shT">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shT')"></label></div><div class="photos" id="p-shT"></div></div>
-<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="廣播塔"><div class="check-content"><div class="name">廣播塔</div></div><label class="photo-btn" data-k="shB">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shB')"></label></div><div class="photos" id="p-shB"></div></div>
-<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="山邊"><div class="check-content"><div class="name">山邊</div></div><label class="photo-btn" data-k="shM">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shM')"></label></div><div class="photos" id="p-shM"></div></div>
-<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="通風球"><div class="check-content"><div class="name">通風球</div><div class="opts"><span style="color:var(--dim)">可拆:</span><label><input type="radio" name="shVR" value="是">是</label><label><input type="radio" name="shVR" value="否">否</label></div></div><label class="photo-btn" data-k="shV">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shV')"></label></div><div class="photos" id="p-shV"></div></div>
-<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="太子樓"><div class="check-content"><div class="name">太子樓</div><div class="opts"><span style="color:var(--dim)">可拆:</span><label><input type="radio" name="shTR" value="是">是</label><label><input type="radio" name="shTR" value="否">否</label></div></div><label class="photo-btn" data-k="shTZ">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shTZ')"></label></div><div class="photos" id="p-shTZ"></div></div>
-<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="造型窗"><div class="check-content"><div class="name">造型窗</div><div class="opts"><span style="color:var(--dim)">可拆:</span><label><input type="radio" name="shWR" value="是">是</label><label><input type="radio" name="shWR" value="否">否</label></div></div><label class="photo-btn" data-k="shWN">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shWN')"></label></div><div class="photos" id="p-shWN"></div></div>
-<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="高樓"><div class="check-content"><div class="name">高樓</div><div class="opts"><span style="color:var(--dim)">約</span><input type="number" id="f-hiB" placeholder="樓" style="width:40px"><span style="color:var(--dim)">樓</span></div></div><label class="photo-btn" data-k="shHB">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shHB')"></label></div><div class="photos" id="p-shHB"></div></div>
-<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="樹木"><div class="check-content"><div class="name">樹木</div><div class="opts"><label><input type="radio" name="tree" value="移植">移植</label><label><input type="radio" name="tree" value="移除">移除</label><label><input type="radio" name="tree" value="修枝">修枝</label><label><input type="radio" name="tree" value="否">否</label></div></div><label class="photo-btn" data-k="shTree">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shTree')"></label></div><div class="photos" id="p-shTree"></div></div>
-<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="其他"><div class="check-content"><div class="name">其他</div><div class="opts"><input type="text" id="f-shOther" placeholder="說明" style="width:120px"></div></div><label class="photo-btn" data-k="shO">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shO')"></label></div><div class="photos" id="p-shO"></div></div>
+<div class="check-item" data-k="parapet"><div class="check-main"><input type="checkbox" name="shade" value="女兒牆"><div class="check-content"><div class="name">女兒牆</div><div class="opts"><span style="color:var(--dim)">高度:</span><input type="number" id="f-parH" placeholder="m" style="width:50px"><span style="color:var(--dim)">m</span></div></div><label class="photo-btn" data-k="parapet">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'parapet')"></label></div><div class="photos" id="p-parapet"></div></div>
+<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="屋凸"><div class="check-content"><div class="name">屋凸</div><div class="opts"><span style="color:var(--dim)">高度:</span><input type="number" id="f-shRH" placeholder="m" style="width:50px"><span style="color:var(--dim)">m</span></div></div><label class="photo-btn" data-k="shR">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shR')"></label></div><div class="photos" id="p-shR"></div></div>
+<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="水塔"><div class="check-content"><div class="name">水塔</div><div class="opts"><span style="color:var(--dim)">高度:</span><input type="number" id="f-shWH" placeholder="m" style="width:50px"><span style="color:var(--dim)">m</span></div></div><label class="photo-btn" data-k="shW">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shW')"></label></div><div class="photos" id="p-shW"></div></div>
+<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="電塔"><div class="check-content"><div class="name">電塔</div><div class="opts"><span style="color:var(--dim)">高度:</span><input type="number" id="f-shTH" placeholder="m" style="width:50px"><span style="color:var(--dim)">m</span></div></div><label class="photo-btn" data-k="shT">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shT')"></label></div><div class="photos" id="p-shT"></div></div>
+<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="廣播塔"><div class="check-content"><div class="name">廣播塔</div><div class="opts"><span style="color:var(--dim)">高度:</span><input type="number" id="f-shBH" placeholder="m" style="width:50px"><span style="color:var(--dim)">m</span></div></div><label class="photo-btn" data-k="shB">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shB')"></label></div><div class="photos" id="p-shB"></div></div>
+<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="山邊"><div class="check-content"><div class="name">山邊</div><div class="opts"><span style="color:var(--dim)">高度:</span><input type="number" id="f-shMH" placeholder="m" style="width:50px"><span style="color:var(--dim)">m</span></div></div><label class="photo-btn" data-k="shM">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shM')"></label></div><div class="photos" id="p-shM"></div></div>
+<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="通風球"><div class="check-content"><div class="name">通風球</div><div class="opts"><span style="color:var(--dim)">高度:</span><input type="number" id="f-shVH" placeholder="m" style="width:50px"><span style="color:var(--dim)">m</span><span style="color:var(--dim);margin-left:8px">可拆:</span><label><input type="radio" name="shVR" value="是">是</label><label><input type="radio" name="shVR" value="否">否</label></div></div><label class="photo-btn" data-k="shV">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shV')"></label></div><div class="photos" id="p-shV"></div></div>
+<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="太子樓"><div class="check-content"><div class="name">太子樓</div><div class="opts"><span style="color:var(--dim)">高度:</span><input type="number" id="f-shTZH" placeholder="m" style="width:50px"><span style="color:var(--dim)">m</span><span style="color:var(--dim);margin-left:8px">可拆:</span><label><input type="radio" name="shTR" value="是">是</label><label><input type="radio" name="shTR" value="否">否</label></div></div><label class="photo-btn" data-k="shTZ">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shTZ')"></label></div><div class="photos" id="p-shTZ"></div></div>
+<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="造型窗"><div class="check-content"><div class="name">造型窗</div><div class="opts"><span style="color:var(--dim)">高度:</span><input type="number" id="f-shWNH" placeholder="m" style="width:50px"><span style="color:var(--dim)">m</span><span style="color:var(--dim);margin-left:8px">可拆:</span><label><input type="radio" name="shWR" value="是">是</label><label><input type="radio" name="shWR" value="否">否</label></div></div><label class="photo-btn" data-k="shWN">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shWN')"></label></div><div class="photos" id="p-shWN"></div></div>
+<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="高樓"><div class="check-content"><div class="name">高樓</div><div class="opts"><span style="color:var(--dim)">約</span><input type="number" id="f-hiB" placeholder="樓" style="width:50px"><span style="color:var(--dim)">樓</span></div></div><label class="photo-btn" data-k="shHB">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shHB')"></label></div><div class="photos" id="p-shHB"></div></div>
+<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="樹木"><div class="check-content"><div class="name">樹木</div><div class="opts"><span style="color:var(--dim)">高度:</span><input type="number" id="f-shTreeH" placeholder="m" style="width:50px"><span style="color:var(--dim)">m</span><label style="margin-left:8px"><input type="radio" name="tree" value="移植">移植</label><label><input type="radio" name="tree" value="移除">移除</label><label><input type="radio" name="tree" value="修枝">修枝</label><label><input type="radio" name="tree" value="否">否</label></div></div><label class="photo-btn" data-k="shTree">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shTree')"></label></div><div class="photos" id="p-shTree"></div></div>
+<div class="check-item"><div class="check-main"><input type="checkbox" name="shade" value="其他"><div class="check-content"><div class="name">其他</div><div class="opts"><span style="color:var(--dim)">高度:</span><input type="number" id="f-shOH" placeholder="m" style="width:50px"><span style="color:var(--dim)">m</span><input type="text" id="f-shOther" placeholder="說明" style="width:100px;margin-left:8px"></div></div><label class="photo-btn" data-k="shO">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'shO')"></label></div><div class="photos" id="p-shO"></div></div>
 </div></div>
 </div>
-<!-- T4 結構 -->
-<div class="tab-pane" id="t4">
+<!-- T5 結構 -->
+<div class="tab-pane" id="t5">
 <div class="card"><div class="card-title">🏢 結構狀況</div><div class="card-body">
 <div class="check-item"><div class="check-main"><input type="checkbox" name="struct" value="鏽蝕嚴重"><div class="check-content"><div class="name">鏽蝕嚴重</div></div><label class="photo-btn" data-k="stRust">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'stRust')"></label></div><div class="photos" id="p-stRust"></div></div>
 <div class="check-item"><div class="check-main"><input type="checkbox" name="struct" value="木製結構"><div class="check-content"><div class="name">木製結構</div></div><label class="photo-btn" data-k="stWood">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'stWood')"></label></div><div class="photos" id="p-stWood"></div></div>
@@ -186,8 +197,8 @@
 <div class="check-item"><div class="check-main"><div class="check-content"><div class="name">空拍方向</div><div class="opts"><label><input type="checkbox" name="droneD" value="北">北</label><label><input type="checkbox" name="droneD" value="西">西</label><label><input type="checkbox" name="droneD" value="南">南</label><label><input type="checkbox" name="droneD" value="東">東</label><label><input type="checkbox" name="droneD" value="90度">90°</label></div></div></div></div>
 </div></div>
 </div>
-<!-- T5 電氣 -->
-<div class="tab-pane" id="t5">
+<!-- T6 電氣 -->
+<div class="tab-pane" id="t6">
 <div class="card"><div class="card-title">🔌 饋線</div><div class="card-body">
 <div class="row"><div class="field"><label>饋線代碼</label><input type="text" id="f-feederC"></div><div class="field"><label>饋線容量(KW)</label><input type="number" id="f-feederKW"></div></div>
 </div></div>
@@ -199,8 +210,8 @@
 <div class="row full"><div class="field"><label>電號</label><input type="text" id="f-elecNo"></div></div>
 </div></div>
 </div>
-<!-- T6 設備 -->
-<div class="tab-pane" id="t6">
+<!-- T7 設備 -->
+<div class="tab-pane" id="t7">
 <div class="card"><div class="card-title">📦 設備位置</div><div class="card-body">
 <div class="check-item"><div class="check-main"><input type="checkbox" name="eqLoc" value="太陽光電錶箱"><div class="check-content"><div class="name">太陽光電錶箱</div></div><label class="photo-btn" data-k="eqMeter">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'eqMeter')"></label></div><div class="photos" id="p-eqMeter"></div></div>
 <div class="check-item"><div class="check-main"><input type="checkbox" name="eqLoc" value="機房"><div class="check-content"><div class="name">機房</div></div><label class="photo-btn" data-k="eqRoom">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'eqRoom')"></label></div><div class="photos" id="p-eqRoom"></div></div>
@@ -210,15 +221,15 @@
 <div class="check-item"><div class="check-main"><input type="checkbox" name="eqLoc" value="開關箱"><div class="check-content"><div class="name">開關箱</div></div><label class="photo-btn" data-k="eqSw">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'eqSw')"></label></div><div class="photos" id="p-eqSw"></div></div>
 </div></div>
 </div>
-<!-- T7 施工 -->
-<div class="tab-pane" id="t7">
+<!-- T8 施工 -->
+<div class="tab-pane" id="t8">
 <div class="card"><div class="card-title">🚛 施工路線</div><div class="card-body">
 <div class="check-item"><div class="check-main"><div class="check-content"><div class="name">施工路線</div><div class="opts"><label><input type="radio" name="route" value="是">有</label><label><input type="radio" name="route" value="否">無</label><span style="color:var(--dim);margin-left:6px">寬</span><input type="number" id="f-roadW" placeholder="m" style="width:40px"><span style="color:var(--dim)">m</span></div></div><label class="photo-btn" data-k="route">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'route')"></label></div><div class="photos" id="p-route"></div></div>
 <div class="check-item"><div class="check-main"><div class="check-content"><div class="name">物料暫放區</div><div class="opts"><label><input type="radio" name="material" value="是">有</label><label><input type="radio" name="material" value="否">無</label></div></div><label class="photo-btn" data-k="material">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'material')"></label></div><div class="photos" id="p-material"></div></div>
 </div></div>
 </div>
-<!-- T8 其他 -->
-<div class="tab-pane" id="t8">
+<!-- T9 其他 -->
+<div class="tab-pane" id="t9">
 <div class="card"><div class="card-title">☀️ 既設太陽光電</div><div class="card-body">
 <div class="check-item"><div class="check-main"><div class="check-content"><div class="opts" style="gap:6px"><input type="text" id="f-pv1n" placeholder="名稱" style="width:80px"><input type="number" id="f-pv1k" placeholder="KW" style="width:50px"></div></div><label class="photo-btn" data-k="pv1">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'pv1')"></label></div><div class="photos" id="p-pv1"></div></div>
 <div class="check-item"><div class="check-main"><div class="check-content"><div class="opts" style="gap:6px"><input type="text" id="f-pv2n" placeholder="名稱" style="width:80px"><input type="number" id="f-pv2k" placeholder="KW" style="width:50px"></div></div><label class="photo-btn" data-k="pv2">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'pv2')"></label></div><div class="photos" id="p-pv2"></div></div>
@@ -226,6 +237,10 @@
 </div></div>
 <div class="card"><div class="card-title">📝 約定事項</div><div class="card-body">
 <div class="row full"><div class="field"><textarea id="f-notes" placeholder="特別約定事項..."></textarea></div></div>
+</div></div>
+<div class="card"><div class="card-title">✅ 評估結論</div><div class="card-body">
+<div class="row full"><div class="field"><label>施作建議</label><div class="radio-grp"><label class="radio-item"><input type="radio" name="recommendation" value="建議施做"><span>✅ 建議施做</span></label><label class="radio-item"><input type="radio" name="recommendation" value="不建議施做"><span>❌ 不建議施做</span></label></div></div></div>
+<div class="row full"><div class="field"><label>原因說明</label><textarea id="f-reasonNote" placeholder="請說明建議或不建議的原因..." style="min-height:80px"></textarea></div></div>
 </div></div>
 <div class="card"><div class="card-title">🌄 全景照片</div><div class="card-body">
 <div class="check-item"><div class="check-main"><div class="check-content"><div class="name">全景/其他照片</div></div><label class="photo-btn" data-k="overview">📷<input type="file" accept="image/*" capture="environment" multiple onchange="addP(event,'overview')"></label></div><div class="photos" id="p-overview"></div></div>
@@ -296,12 +311,12 @@ function gv(id){const e=document.getElementById(id);return e?e.value:'';}
 function gr(n){const e=document.querySelector(`input[name="${n}"]:checked`);return e?e.value:'';}
 function gc(n){return Array.from(document.querySelectorAll(`input[name="${n}"]:checked`)).map(x=>x.value);}
 function collect(){return{
-name:gv('f-name'),date:gv('f-date'),addr:gv('f-addr'),gps:document.getElementById('f-gps').innerText,
-type:gr('type'),roofT:gc('roofT'),parapet:gr('parapet'),parH:gv('f-parH'),
+name:gv('f-name'),date:gv('f-date'),inspector:gv('f-inspector'),addr:gv('f-addr'),gps:document.getElementById('f-gps').innerText,
+type:gr('type'),roofT:gc('roofT'),
 groundT:gc('groundT'),landCat:gv('f-landCat'),landUse:gv('f-landUse'),
 water:gr('water'),outflow:gr('outflow'),envSen:gr('envSen'),eco:gr('eco'),
 obs:gc('obs'),obsWM:gr('obsWM'),obsAM:gr('obsAM'),obsVM:gr('obsVM'),obsSM:gr('obsSM'),obsOther:gv('f-obsOther'),
-shade:gc('shade'),shVR:gr('shVR'),shTR:gr('shTR'),shWR:gr('shWR'),hiB:gv('f-hiB'),tree:gr('tree'),shOther:gv('f-shOther'),
+shade:gc('shade'),parH:gv('f-parH'),shRH:gv('f-shRH'),shWH:gv('f-shWH'),shTH:gv('f-shTH'),shBH:gv('f-shBH'),shMH:gv('f-shMH'),shVH:gv('f-shVH'),shVR:gr('shVR'),shTZH:gv('f-shTZH'),shTR:gr('shTR'),shWNH:gv('f-shWNH'),shWR:gr('shWR'),hiB:gv('f-hiB'),shTreeH:gv('f-shTreeH'),tree:gr('tree'),shOH:gv('f-shOH'),shOther:gv('f-shOther'),
 struct:gc('struct'),reinforce:gr('reinforce'),miscLic:gr('miscLic'),demolish:gr('demolish'),
 ladder:gr('ladder'),newLad:gr('newLad'),
 drone:gc('drone'),droneH:gv('f-droneH'),droneD:gc('droneD'),
@@ -309,7 +324,8 @@ feederC:gv('f-feederC'),feederKW:gv('f-feederKW'),volt:gv('f-volt'),
 conn:gc('conn'),intDiag:gr('intDiag'),existEq:gc('existEq'),elecNo:gv('f-elecNo'),
 eqLoc:gc('eqLoc'),route:gr('route'),roadW:gv('f-roadW'),material:gr('material'),
 pv:[{n:gv('f-pv1n'),k:gv('f-pv1k')},{n:gv('f-pv2n'),k:gv('f-pv2k')},{n:gv('f-pv3n'),k:gv('f-pv3k')}].filter(x=>x.n||x.k),
-notes:gv('f-notes'),photos:P
+areaLength:gv('f-areaLength'),areaWidth:gv('f-areaWidth'),areaHeight:gv('f-areaHeight'),areaSize:gv('f-areaSize'),areaNotes:gv('f-areaNotes'),
+notes:gv('f-notes'),recommendation:gr('recommendation'),reasonNote:gv('f-reasonNote'),photos:P
 };}
 function save(){localStorage.setItem('solar4',JSON.stringify(collect()));toast('已儲存');}
 function load(){
@@ -317,21 +333,32 @@ const s=localStorage.getItem('solar4');if(!s)return;
 try{
 const d=JSON.parse(s);
 if(d.name)document.getElementById('f-name').value=d.name;
+if(d.date)document.getElementById('f-date').value=d.date;
+if(d.inspector)document.getElementById('f-inspector').value=d.inspector;
 if(d.addr)document.getElementById('f-addr').value=d.addr;
 if(d.type){const r=document.querySelector(`input[name="type"][value="${d.type}"]`);if(r)r.checked=true;}
 (d.roofT||[]).forEach(v=>{const c=document.querySelector(`input[name="roofT"][value="${v}"]`);if(c)c.checked=true;});
-if(d.parapet){const r=document.querySelector(`input[name="parapet"][value="${d.parapet}"]`);if(r)r.checked=true;}
 if(d.parH)document.getElementById('f-parH').value=d.parH;
 (d.groundT||[]).forEach(v=>{const c=document.querySelector(`input[name="groundT"][value="${v}"]`);if(c)c.checked=true;});
 if(d.landCat)document.getElementById('f-landCat').value=d.landCat;
 if(d.landUse)document.getElementById('f-landUse').value=d.landUse;
-['water','outflow','envSen','eco','obsWM','obsAM','obsVM','obsSM','shVR','shTR','shWR','tree','reinforce','miscLic','demolish','ladder','newLad','intDiag','route','material'].forEach(n=>{
+['water','outflow','envSen','eco','obsWM','obsAM','obsVM','obsSM','shVR','shTR','shWR','tree','reinforce','miscLic','demolish','ladder','newLad','intDiag','route','material','recommendation'].forEach(n=>{
 if(d[n]){const r=document.querySelector(`input[name="${n}"][value="${d[n]}"]`);if(r)r.checked=true;}
 });
 ['obs','shade','struct','drone','droneD','conn','existEq','eqLoc'].forEach(n=>{
 (d[n]||[]).forEach(v=>{const c=document.querySelector(`input[name="${n}"][value="${v}"]`);if(c)c.checked=true;});
 });
 if(d.obsOther)document.getElementById('f-obsOther').value=d.obsOther;
+if(d.shRH)document.getElementById('f-shRH').value=d.shRH;
+if(d.shWH)document.getElementById('f-shWH').value=d.shWH;
+if(d.shTH)document.getElementById('f-shTH').value=d.shTH;
+if(d.shBH)document.getElementById('f-shBH').value=d.shBH;
+if(d.shMH)document.getElementById('f-shMH').value=d.shMH;
+if(d.shVH)document.getElementById('f-shVH').value=d.shVH;
+if(d.shTZH)document.getElementById('f-shTZH').value=d.shTZH;
+if(d.shWNH)document.getElementById('f-shWNH').value=d.shWNH;
+if(d.shTreeH)document.getElementById('f-shTreeH').value=d.shTreeH;
+if(d.shOH)document.getElementById('f-shOH').value=d.shOH;
 if(d.hiB)document.getElementById('f-hiB').value=d.hiB;
 if(d.shOther)document.getElementById('f-shOther').value=d.shOther;
 if(d.droneH)document.getElementById('f-droneH').value=d.droneH;
@@ -343,7 +370,13 @@ if(d.roadW)document.getElementById('f-roadW').value=d.roadW;
 if(d.pv&&d.pv[0]){document.getElementById('f-pv1n').value=d.pv[0].n||'';document.getElementById('f-pv1k').value=d.pv[0].k||'';}
 if(d.pv&&d.pv[1]){document.getElementById('f-pv2n').value=d.pv[1].n||'';document.getElementById('f-pv2k').value=d.pv[1].k||'';}
 if(d.pv&&d.pv[2]){document.getElementById('f-pv3n').value=d.pv[2].n||'';document.getElementById('f-pv3k').value=d.pv[2].k||'';}
+if(d.areaLength)document.getElementById('f-areaLength').value=d.areaLength;
+if(d.areaWidth)document.getElementById('f-areaWidth').value=d.areaWidth;
+if(d.areaHeight)document.getElementById('f-areaHeight').value=d.areaHeight;
+if(d.areaSize)document.getElementById('f-areaSize').value=d.areaSize;
+if(d.areaNotes)document.getElementById('f-areaNotes').value=d.areaNotes;
 if(d.notes)document.getElementById('f-notes').value=d.notes;
+if(d.reasonNote)document.getElementById('f-reasonNote').value=d.reasonNote;
 if(d.photos){P=d.photos;Object.keys(P).forEach(k=>{renderP(k);updBtn(k);});}
 }catch(e){console.error(e);}
 }
@@ -352,7 +385,7 @@ function ph(k){const ps=(P[k]||[]);return ps.length?ps.map(x=>`<img src="${x.dat
 function report(){
 const d=collect();
 if(!d.name){toast('請輸入案場名稱');return;}
-let h=`<h1>☀️ 光電現勘報告</h1><table><tr><td class="lbl">案場</td><td>${d.name||'—'}</td><td class="lbl">日期</td><td>${d.date||'—'}</td></tr><tr><td class="lbl">地址</td><td colspan="3">${d.addr||'—'}</td></tr><tr><td class="lbl">GPS</td><td colspan="3">${d.gps||'—'}</td></tr><tr><td class="lbl">類型</td><td>${d.type||'—'}</td><td class="lbl">屋頂</td><td>${d.roofT.join(',')||'—'}</td></tr></table>`;
+let h=`<h1>☀️ 光電可行性評估報告</h1><table><tr><td class="lbl">案場</td><td>${d.name||'—'}</td><td class="lbl">日期</td><td>${d.date||'—'}</td></tr><tr><td class="lbl">現勘人員</td><td colspan="3">${d.inspector||'—'}</td></tr><tr><td class="lbl">地址</td><td colspan="3">${d.addr||'—'}</td></tr><tr><td class="lbl">GPS</td><td colspan="3">${d.gps||'—'}</td></tr><tr><td class="lbl">類型</td><td>${d.type||'—'}</td><td class="lbl">屋頂</td><td>${d.roofT.join(',')||'—'}</td></tr></table>`;
 if(d.obs.length){
 h+=`<div class="sec">🚧 障礙物</div><table>`;
 const obsMap={水塔:{m:d.obsWM,p:'obsW'},冷氣:{m:d.obsAM,p:'obsA'},通風球:{m:d.obsVM,p:'obsV'},太陽能熱水器:{m:d.obsSM,p:'obsS'},其他:{m:d.obsOther,p:'obsO'}};
@@ -361,16 +394,19 @@ h+=`</table>`;
 }
 if(d.shade.length){
 h+=`<div class="sec">🌳 遮陰</div><table>`;
-const shMap={屋凸:'shR',水塔:'shW',電塔:'shT',廣播塔:'shB',山邊:'shM',通風球:'shV',太子樓:'shTZ',造型窗:'shWN',高樓:'shHB',樹木:'shTree',其他:'shO'};
+const shMap={女兒牆:{k:'parapet',h:d.parH},屋凸:{k:'shR',h:d.shRH},水塔:{k:'shW',h:d.shWH},電塔:{k:'shT',h:d.shTH},廣播塔:{k:'shB',h:d.shBH},山邊:{k:'shM',h:d.shMH},通風球:{k:'shV',h:d.shVH},太子樓:{k:'shTZ',h:d.shTZH},造型窗:{k:'shWN',h:d.shWNH},高樓:{k:'shHB',h:d.hiB},樹木:{k:'shTree',h:d.shTreeH},其他:{k:'shO',h:d.shOH}};
 d.shade.forEach(s=>{
-let note='✓';
-if(s==='通風球'&&d.shVR)note='可拆:'+d.shVR;
-if(s==='太子樓'&&d.shTR)note='可拆:'+d.shTR;
-if(s==='造型窗'&&d.shWR)note='可拆:'+d.shWR;
-if(s==='高樓'&&d.hiB)note='約'+d.hiB+'樓';
-if(s==='樹木'&&d.tree)note=d.tree;
-if(s==='其他'&&d.shOther)note=d.shOther;
-h+=`<tr><td style="width:25%">${s}</td><td style="width:25%">${note}</td><td>${ph(shMap[s])}</td></tr>`;
+const info=shMap[s]||{};
+let note='';
+if(info.h)note+=`高度:${info.h}m `;
+if(s==='通風球'&&d.shVR)note+='可拆:'+d.shVR;
+if(s==='太子樓'&&d.shTR)note+='可拆:'+d.shTR;
+if(s==='造型窗'&&d.shWR)note+='可拆:'+d.shWR;
+if(s==='高樓'&&d.hiB)note+='約'+d.hiB+'樓';
+if(s==='樹木'&&d.tree)note+=d.tree+' ';
+if(s==='其他'&&d.shOther)note+=d.shOther;
+if(!note)note='✓';
+h+=`<tr><td style="width:25%">${s}</td><td style="width:25%">${note}</td><td>${ph(info.k)}</td></tr>`;
 });
 h+=`</table>`;
 }
@@ -417,9 +453,25 @@ h+=`<div class="sec">☀️ 既設光電</div><table>`;
 d.pv.forEach((x,i)=>{h+=`<tr><td style="width:25%">${x.n||'設備'+(i+1)}</td><td style="width:25%">${x.k?x.k+'KW':'—'}</td><td>${ph('pv'+(i+1))}</td></tr>`;});
 h+=`</table>`;
 }
+if(d.areaLength||d.areaWidth||d.areaHeight||d.areaSize||d.areaNotes||ph('workArea')!=='—'){
+h+=`<div class="sec">📐 施作範圍</div><table>`;
+if(d.areaLength||d.areaWidth)h+=`<tr><td class="lbl" style="width:25%">長x寬</td><td style="width:25%">${d.areaLength||'—'} x ${d.areaWidth||'—'} m</td><td rowspan="${d.areaHeight||d.areaSize?'2':'1'}">${ph('workArea')}</td></tr>`;
+if(d.areaHeight||d.areaSize)h+=`<tr><td class="lbl">高度/面積</td><td>${d.areaHeight?d.areaHeight+'m':''} ${d.areaSize?d.areaSize+'m²':''}</td>${d.areaLength||d.areaWidth?'':'<td>'+ph('workArea')+'</td>'}</tr>`;
+if(d.areaNotes)h+=`<tr><td class="lbl">說明</td><td colspan="2">${d.areaNotes}</td></tr>`;
+h+=`</table>`;
+}
 if(d.notes)h+=`<div class="sec">📝 約定事項</div><p style="padding:6px;background:#f9f9f9;border-radius:4px">${d.notes}</p>`;
+if(d.recommendation||d.reasonNote){
+h+=`<div class="sec">✅ 評估結論</div><table>`;
+if(d.recommendation){
+const isRec=d.recommendation==='建議施做';
+h+=`<tr><td class="lbl" style="width:25%">施作建議</td><td colspan="2" class="${isRec?'yes':'no'}" style="font-weight:600">${d.recommendation}</td></tr>`;
+}
+if(d.reasonNote)h+=`<tr><td class="lbl">原因說明</td><td colspan="2">${d.reasonNote}</td></tr>`;
+h+=`</table>`;
+}
 const ov=P['overview']||[];
-if(ov.length)h+=`<div class="sec">🌄 全景</div><div>${ov.map(x=>`<img src="${x.data}" style="width:70px;height:70px">`).join('')}</div>`;
+if(ov.length)h+=`<div class="sec">🌄 全景</div><div>${ov.map(x=>`<img src="${x.data}" style="width:120px;height:120px">`).join('')}</div>`;
 h+=`<div class="sig"><p>業主簽章：<span class="sig-line"></span></p></div>`;
 document.getElementById('pdf').innerHTML=h;
 document.getElementById('modal').classList.add('show');
